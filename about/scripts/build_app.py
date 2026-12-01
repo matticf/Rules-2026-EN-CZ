@@ -2,7 +2,7 @@ import json, re, os
 
 d = json.load(open('build/processed.json', encoding='utf-8'))
 en, cz, gmap = d['en'], d['cz'], d['gmap']
-os.makedirs('app', exist_ok=True)
+
 
 CATS = [
     # id, rule with offences, rule with general regulation, consequence sign, key points
@@ -120,8 +120,8 @@ def key(x):
 diffs.sort(key=key)
 
 out = {'chapters': chapters, 'rules': rules, 'points': points, 'cats': cats, 'signals': signals, 'glossary': glossary}
-json.dump(out, open('app/rules.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(points), len(rules), len(signals), len(glossary), len(diffs), os.path.getsize('app/rules.json'))
+json.dump(out, open('rules.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+print(len(points), len(rules), len(signals), len(glossary), len(diffs), os.path.getsize('rules.json'))
 from collections import Counter
 print(Counter(p['cat'] for p in points))
 print([(s['n'], len(s['refs'])) for s in signals])
