@@ -1,4 +1,4 @@
 build/
-app/fonts/*.woff2
+fonts/*.woff2
 __pycache__/
 .DS_Store
