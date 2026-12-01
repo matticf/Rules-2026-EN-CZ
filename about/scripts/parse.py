@@ -1,6 +1,6 @@
 import re, json, sys
 
-REF = sys.argv[1] if len(sys.argv) > 1 else 'sources'
+REF = sys.argv[1] if len(sys.argv) > 1 else 'about/sources'
 import os; os.makedirs('build', exist_ok=True)
 
 def clean_lines(path):
