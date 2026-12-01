@@ -213,7 +213,7 @@ for c in en['chapters']:
         a('</div>')
     a('</section>')
 
-CSS = open('scripts/style.css', encoding='utf-8').read()
+CSS = open('about/scripts/style.css', encoding='utf-8').read()
 doc = f'''<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Floorball Rules 2026 – EN/CZ study guide</title><style>{CSS}</style></head><body>{''.join(H)}</body></html>'''
 open('build/guide.html', 'w', encoding='utf-8').write(doc)
 print('ok', len(doc))
