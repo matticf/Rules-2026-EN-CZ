@@ -1,23 +1,25 @@
 # Rules-2026-EN-CZ
 
-Anglicko-český přehled **Pravidel florbalu 2026** pro výuku pravidel a odborné terminologie v angličtině.
 English–Czech study material for the **Floorball Rules of the Game 2026**.
+Anglicko-český přehled **Pravidel florbalu 2026** pro výuku pravidel a odborné terminologie v angličtině.
+
+**Web app · Aplikace:** https://matticf.github.io/Rules-2026-EN-CZ/
 
 ## Obsah · Contents
 
 | Složka | Co obsahuje |
 |---|---|
-| `app/` | Webová aplikace: fulltextové vyhledávání (CZ i EN), seskupení podle následku přestupku (vhazování → trest do konce utkání), tahák přestupků, signály 801–923, slovníček EN–CZ. Bílá a modrá verze. |
-| `pdf/` | Výukový přehled v PDF (A4, 64 stran): v pořadí IFF Rules of the Game, u každého bodu úplné anglické znění a pod ním české znění s výkladem. |
-| `sources/` | Převedená pravidla v Markdownu: `pravidla-florbalu-2026.md` (CZ, vč. oprav z kap. 12) a `iff-rules-2026.md` (IFF). `**507.8**` = znění pravidla, řádky `>` = výklad. |
-| `scripts/` | Skripty, které z `sources/` sestaví PDF i data aplikace. |
+| `/` (kořen) | Webová aplikace (`index.html`, `rules.json`), spouští se přímo na adrese výše: fulltextové vyhledávání (CZ i EN), seskupení podle následku přestupku (vhazování → trest do konce utkání), tahák přestupků, signály 801–923, slovníček EN–CZ. Bílá a modrá verze. |
+| `about/pdf/` | Výukový přehled v PDF (A4, 64 stran): v pořadí IFF Rules of the Game, u každého bodu úplné anglické znění a pod ním české znění s výkladem. |
+| `about/sources/` | Převedená pravidla v Markdownu: `pravidla-florbalu-2026.md` (CZ, vč. oprav z kap. 12) a `iff-rules-2026.md` (IFF). `**507.8**` = znění pravidla, řádky `>` = výklad. |
+| `about/scripts/` | Skripty, které z `about/sources/` sestaví PDF i data aplikace. |
+| `fonts/` | Místo pro licencované písmo Geogrotesque (v repozitáři není). |
 
 ## Spuštění aplikace
 
-Aplikace načítá `rules.json`, proto ji otevřete přes lokální server:
+Veřejně: https://matticf.github.io/Rules-2026-EN-CZ/ (GitHub Pages z větve `main`). Lokálně ji otevřete přes server, protože načítá `rules.json`:
 
 ```bash
-cd app
 python3 -m http.server 8000
 # http://localhost:8000
 ```
@@ -28,14 +30,16 @@ Vyhledávání nebere ohled na diakritiku a zvládá část českých koncovek (
 
 Potřeba: Python 3, Node.js a [Playwright](https://playwright.dev) s Chromiem.
 
+Spouštějte z kořene repozitáře:
+
 ```bash
-python3 scripts/parse.py sources      # sources/*.md  -> build/data.json
-python3 scripts/build_html.py         # -> build/guide.html, build/processed.json
-node scripts/render.js                # -> pdf/Pravidla-florbalu-2026-EN-CZ-vyukovy-prehled.pdf
-python3 scripts/build_app.py          # -> app/rules.json
+python3 about/scripts/parse.py        # about/sources/*.md -> build/data.json
+python3 about/scripts/build_html.py   # -> build/guide.html, build/processed.json
+node about/scripts/render.js          # -> about/pdf/Pravidla-florbalu-2026-EN-CZ-vyukovy-prehled.pdf
+python3 about/scripts/build_app.py    # -> rules.json
 ```
 
-Nadpisy jsou v písmu Geogrotesque, které v repozitáři není (viz `app/fonts/README.md`). Bez něj se použije záložní písmo.
+Nadpisy jsou v písmu Geogrotesque, které v repozitáři není (viz `fonts/README.md`). Bez něj se použije záložní písmo.
 
 ## Zdroje · Sources
 
